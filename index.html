@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="th" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ภัทรพล คำสมบัติ (ปิ๊ก) | Computer Science & AI Developer Portfolio</title>
+    
+    <!-- Google Fonts: Prompt (Thai modern) & JetBrains Mono (Code/Tech aesthetic) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#151e32',
+                            900: '#0f172a',
+                            950: '#090d16',
+                        },
+                        cyber: {
+                            blue: '#0ea5e9',
+                            cyan: '#06b6d4',
+                            emerald: '#10b981',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Three.js for subtle interactive 3D geometric node network in Hero -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <style>
+        /* Custom Scrollbar & Glassmorphism Utilities */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(14, 165, 233, 0.4);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(14, 165, 233, 0.7);
+        }
+
+        .glass-card {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .typing-cursor::after {
+            content: '|';
+            animation: blink 1s step-end infinite;
+            color: #10b981;
+            margin-left: 2px;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Print / Save as PDF Optimization */
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #0f172a !important;
+                font-size: 11pt;
+            }
+            .no-print, #hero-canvas, nav, #contact-section, #back-to-top {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            .glass-card {
+                background: #f8fafc !important;
+                border: 1px solid #cbd5e1 !important;
+                box-shadow: none !important;
+                break-inside: avoid;
+            }
+            section {
+                padding-top: 1.5rem !important;
+                padding-bottom: 1.5rem !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-sky-500 selection:text-white">
+
+    <!-- ==================== NAVIGATION BAR ==================== -->
+    <nav class="fixed top-0 inset-x-0 z-50 glass-card bg-white/80 dark:bg-slate-950/80 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand / Logo -->
+                <a href="#home" class="flex items-center space-x-2.5 group">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-emerald-500 flex items-center justify-center text-white font-mono font-bold text-lg shadow-lg shadow-sky-500/20 group-hover:scale-105 transition-transform">
+                        PK
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-bold text-sm sm:text-base tracking-tight text-slate-900 dark:text-white leading-none">Pattaraphon<span class="text-sky-500">.dev</span></span>
+                        <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">CS @ RMUTT</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <div class="hidden md:flex items-center space-x-1 lg:space-x-2 text-sm font-medium">
+                    <a href="#about" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-sky-500 dark:hover:text-sky-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition">เกี่ยวกับฉัน</a>
+                    <a href="#skills" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-sky-500 dark:hover:text-sky-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition">ทักษะ (Skills)</a>
+                    <a href="#projects" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-sky-500 dark:hover:text-sky-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition">ผลงาน (Projects)</a>
+                    <a href="#education" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-sky-500 dark:hover:text-sky-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition">การศึกษา</a>
+                    <a href="#beyond" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-sky-500 dark:hover:text-sky-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition">ไลฟ์สไตล์</a>
+                </div>
+
+                <!-- Action Buttons (Theme Toggle, Print PDF, Mobile Menu) -->
+                <div class="flex items-center space-x-2 sm:space-x-3">
+                    <!-- Print / Save PDF Button -->
+                    <button onclick="handlePrintResume()" title="พิมพ์ หรือ บันทึกเป็นไฟล์ PDF" class="no-print hidden sm:inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white dark:bg-sky-500/15 dark:text-sky-400 dark:border dark:border-sky-500/30 hover:bg-sky-600 hover:text-white dark:hover:bg-sky-500 dark:hover:text-white transition shadow-sm">
+                        <i class="fa-solid fa-file-pdf"></i>
+                        <span>Save PDF</span>
+                    </button>
+
+                    <!-- Theme Switcher -->
+                    <button id="theme-toggle" aria-label="สลับโหมดสีหน้าจอ" class="no-print p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-amber-400 hover:ring-2 hover:ring-sky-500/50 transition">
+                        <i id="theme-icon" class="fa-solid fa-sun text-base"></i>
+                    </button>
+
+                    <!-- Contact Quick CTA -->
+                    <a href="#contact-section" class="no-print hidden lg:inline-flex items-center space-x-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-sky-500 to-emerald-500 text-white hover:opacity-95 transition shadow-md shadow-sky-500/20">
+                        <i class="fa-regular fa-paper-plane"></i>
+                        <span>ทักทาย / ติดต่อ</span>
+                    </a>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobile-menu-btn" aria-label="เปิดเมนู" class="no-print md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+                        <i class="fa-solid fa-bars text-base"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 px-4 pt-2 pb-4 space-y-1">
+            <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-sky-500/10 hover:text-sky-500">เกี่ยวกับฉัน & ประสบการณ์</a>
+            <a href="#skills" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-sky-500/10 hover:text-sky-500">ความเชี่ยวชาญ & ทักษะ</a>
+            <a href="#projects" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-sky-500/10 hover:text-sky-500">ผลงานและโปรเจกต์</a>
+            <a href="#education" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-sky-500/10 hover:text-sky-500">ประวัติการศึกษา</a>
+            <a href="#beyond" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-sky-500/10 hover:text-sky-500">Beyond Code & ไลฟ์สไตล์</a>
+            <div class="pt-2 flex gap-2">
+                <button onclick="handlePrintResume()" class="flex-1 py-2.5 rounded-xl text-xs font-semibold bg-slate-800 text-white flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-print"></i> พิมพ์ / Save PDF
+                </button>
+                <a href="#contact-section" class="mobile-nav-link flex-1 py-2.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-sky-500 to-emerald-500 text-white flex items-center justify-center gap-2">
+                    <i class="fa-regular fa-paper-plane"></i> ส่งข้อความ
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <header id="home" class="relative pt-24 pb-16 sm:pt-32 sm:pb-24 overflow-hidden">
+        <!-- Interactive Three.js Background Canvas -->
+        <canvas id="hero-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-45 dark:opacity-60"></canvas>
+        
+        <!-- Ambient Gradient Blobs -->
+        <div class="no-print absolute top-20 left-1/4 w-72 h-72 bg-sky-500/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="no-print absolute bottom-10 right-1/4 w-80 h-80 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                
+                <!-- Left Column: Intro & Typing Effect -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-600 dark:text-sky-400 text-xs sm:text-sm font-mono">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                        <span>Open for Internship & Tech Collaboration</span>
+                    </div>
+
+                    <div class="space-y-2">
+                        <p class="text-sm sm:text-base font-medium text-slate-500 dark:text-slate-400">สวัสดีครับ ผมชื่อ</p>
+                        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
+                            ภัทรพล <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-cyan-400 to-emerald-400">คำสมบัติ</span>
+                        </h1>
+                        <h2 class="text-lg sm:text-xl font-mono font-medium text-slate-600 dark:text-slate-300">
+                            (ปิ๊ก / Pattaraphon Khamsombut)
+                        </h2>
+                    </div>
+
+                    <!-- Dynamic Typing Role Box -->
+                    <div class="p-4 rounded-2xl glass-card bg-white/70 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 shadow-sm max-w-2xl mx-auto lg:mx-0">
+                        <div class="flex items-center space-x-2 text-xs font-mono text-slate-400 mb-1.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                            <span class="pl-2">role_selector.sh</span>
+                        </div>
+                        <p class="text-sm sm:text-base font-medium text-slate-700 dark:text-slate-200">
+                            3rd-Year Computer Science Student @ <span class="text-sky-500 font-semibold">RMUTT</span>
+                        </p>
+                        <div class="mt-1 text-base sm:text-xl font-mono font-semibold text-emerald-600 dark:text-emerald-400 min-h-[1.75rem]">
+                            &gt; <span id="typing-text" class="typing-cursor"></span>
+                        </div>
+                    </div>
+
+                    <!-- CTA Action Group -->
+                    <div class="no-print flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+                        <a href="#projects" class="px-6 py-3.5 rounded-2xl font-semibold text-sm bg-gradient-to-r from-sky-500 to-emerald-500 text-white shadow-lg shadow-sky-500/25 hover:shadow-sky-500/40 hover:-translate-y-0.5 transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-code-branch"></i>
+                            <span>สำรวจผลงาน (Projects)</span>
+                        </a>
+                        <a href="#contact-section" class="px-6 py-3.5 rounded-2xl font-semibold text-sm bg-white dark:bg-slate-800/90 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 hover:border-sky-500 dark:hover:border-sky-500 hover:-translate-y-0.5 transition-all flex items-center gap-2">
+                            <i class="fa-regular fa-comment-dots text-sky-500"></i>
+                            <span>ส่งข้อความถึงปิ๊ก</span>
+                        </a>
+                        <button onclick="handlePrintResume()" class="px-5 py-3.5 rounded-2xl font-semibold text-sm bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-download text-emerald-500"></i>
+                            <span>Resume PDF</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Column: Developer Identity Card -->
+                <div class="lg:col-span-5">
+                    <div class="relative max-w-md mx-auto">
+                        <!-- Decorative Glow -->
+                        <div class="no-print absolute -inset-1 bg-gradient-to-r from-sky-500 to-emerald-500 rounded-3xl blur opacity-25"></div>
+                        
+                        <div class="relative rounded-3xl glass-card bg-white/85 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-6 sm:p-7 shadow-xl space-y-5">
+                            <!-- Profile Photo & Header -->
+                            <div class="flex flex-col sm:flex-row items-center sm:items-start gap-4 text-center sm:text-left">
+                                <div class="relative group shrink-0">
+                                    <!-- Avatar Frame -->
+                                    <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-gradient-to-tr from-sky-500 via-cyan-500 to-emerald-400 p-0.5 shadow-lg overflow-hidden">
+                                        <div id="avatar-container" class="w-full h-full rounded-[14px] bg-slate-900 flex items-center justify-center overflow-hidden relative">
+                                            <!-- Default Profile Photo (S__49463299.jpg) -->
+                                            <img id="default-profile-img" src="S__49463299.jpg" alt="รูปโปรไฟล์ ภัทรพล คำสมบัติ (ปิ๊ก)" class="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105" onerror="this.classList.add('hidden'); document.getElementById('fallback-avatar-svg').classList.remove('hidden');">
+                                            
+                                            <!-- Fallback Illustrated Avatar if local image file is unavailable -->
+                                            <svg id="fallback-avatar-svg" class="hidden w-full h-full" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <defs>
+                                                    <linearGradient id="bgGrad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+                                                        <stop offset="0%" stop-color="#0f172a"/>
+                                                        <stop offset="100%" stop-color="#1e293b"/>
+                                                    </linearGradient>
+                                                </defs>
+                                                <rect width="200" height="200" fill="url(#bgGrad)"/>
+                                                <path d="M36 195C36 160 62 142 100 142C138 142 164 160 164 195H36Z" fill="#f8fafc"/>
+                                                <path d="M94 146L100 195L106 146H94Z" fill="#475569"/>
+                                                <rect x="88" y="122" width="24" height="24" rx="8" fill="#f1c29b"/>
+                                                <path d="M68 86C68 65 82 52 100 52C118 52 132 65 132 86V102C132 120 118 132 100 132C82 132 68 120 68 102V86Z" fill="#fad2b1"/>
+                                                <path d="M65 84C64 56 80 42 102 42C124 42 137 56 135 84C133 72 125 65 114 63C104 68 88 68 78 62C71 67 67 74 65 84Z" fill="#090d16"/>
+                                                <circle cx="84.5" cy="91" r="2.5" fill="#0f172a"/>
+                                                <circle cx="115.5" cy="91" r="2.5" fill="#0f172a"/>
+                                                <path d="M92 111C96 115 104 115 108 111" stroke="#9a5b3c" stroke-width="2.2" stroke-linecap="round"/>
+                                            </svg>
+
+                                            <!-- Custom Uploaded User Photo Preview (Hidden until user uploads a different photo) -->
+                                            <img id="uploaded-avatar-img" src="" alt="รูปโปรไฟล์ ภัทรพล คำสมบัติ" class="hidden w-full h-full object-cover object-top">
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Active Status Dot -->
+                                    <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-emerald-500 border-2 border-white dark:border-slate-900" title="Active Developer"></span>
+                                    
+                                    <!-- Hidden File Input -->
+                                    <input type="file" id="avatar-upload-input" accept="image/*" class="hidden">
+                                </div>
+
+                                <div class="flex-1 space-y-1.5">
+                                    <span class="text-xs font-mono uppercase tracking-wider text-sky-500 font-semibold">Developer Profile</span>
+                                    <h3 class="text-lg font-bold text-slate-900 dark:text-white leading-tight">ภัทรพล คำสมบัติ</h3>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">วิทยาการคอมพิวเตอร์ ปี 3 • มทร.ธัญบุรี</p>
+                                    
+                                    <!-- Interactive Photo Upload / Reset Controls -->
+                                    <div class="no-print pt-1.5 flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                                        <button type="button" onclick="document.getElementById('avatar-upload-input').click()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-semibold bg-sky-500/15 text-sky-600 dark:text-sky-400 border border-sky-500/30 hover:bg-sky-500 hover:text-white transition">
+                                            <i class="fa-solid fa-camera"></i>
+                                            <span>เปลี่ยนรูปโปรไฟล์</span>
+                                        </button>
+                                        <button type="button" id="reset-avatar-btn" onclick="resetProfileAvatar()" class="hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-medium bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-rose-500 hover:text-white transition" title="กลับไปใช้รูปโปรไฟล์หลัก">
+                                            <i class="fa-solid fa-rotate-left"></i>
+                                            <span>รีเซ็ต</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Upload Notification Toast (Inline feedback, no alert()) -->
+                            <div id="avatar-feedback" class="hidden text-xs font-medium px-3 py-2 rounded-xl bg-sky-500/10 border border-sky-500/30 text-sky-600 dark:text-sky-400 flex items-center justify-between">
+                                <span id="avatar-feedback-text">อัปเดตรูปโปรไฟล์เรียบร้อยแล้ว!</span>
+                                <button type="button" onclick="document.getElementById('avatar-feedback').classList.add('hidden')" class="hover:opacity-75"><i class="fa-solid fa-xmark"></i></button>
+                            </div>
+
+                            <!-- Code Snippet Bio -->
+                            <div class="rounded-2xl bg-slate-950 text-slate-200 p-4 font-mono text-xs leading-relaxed overflow-x-auto border border-slate-800">
+                                <div class="text-slate-500">// developer_config.json</div>
+                                <div><span class="text-sky-400">"nickname"</span>: <span class="text-emerald-400">"Pick (ปิ๊ก)"</span>,</div>
+                                <div><span class="text-sky-400">"university"</span>: <span class="text-emerald-400">"RMUTT (CS Year 3)"</span>,</div>
+                                <div><span class="text-sky-400">"core_focus"</span>: [</div>
+                                <div class="pl-4 text-amber-300">"Full-Stack Web & 3D",</div>
+                                <div class="pl-4 text-amber-300">"AI, OCR & Computer Vision",</div>
+                                <div class="pl-4 text-amber-300">"Cloud ML & UI/UX Design"</div>
+                                <div>],</div>
+                                <div><span class="text-sky-400">"passion"</span>: <span class="text-emerald-400">"Code + Travel Blogger ✈️"</span></div>
+                            </div>
+
+                            <!-- Quick Stats -->
+                            <div class="grid grid-cols-3 gap-3 pt-1 text-center">
+                                <div class="p-3 rounded-2xl bg-slate-100/80 dark:bg-slate-800/70">
+                                    <div class="text-xl font-bold text-sky-500 font-mono">5+</div>
+                                    <div class="text-[11px] text-slate-500 dark:text-slate-400">Featured Projects</div>
+                                </div>
+                                <div class="p-3 rounded-2xl bg-slate-100/80 dark:bg-slate-800/70">
+                                    <div class="text-xl font-bold text-emerald-500 font-mono">15+</div>
+                                    <div class="text-[11px] text-slate-500 dark:text-slate-400">Tech & Tools</div>
+                                </div>
+                                <div class="p-3 rounded-2xl bg-slate-100/80 dark:bg-slate-800/70">
+                                    <div class="text-xl font-bold text-cyan-500 font-mono">4</div>
+                                    <div class="text-[11px] text-slate-500 dark:text-slate-400">Certs & Awards</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== ABOUT ME, CERTIFICATIONS & EXPERIENCE ==================== -->
+    <section id="about" class="py-16 sm:py-20 border-t border-slate-200/70 dark:border-slate-800/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            
+            <!-- Section Header -->
+            <div class="max-w-3xl">
+                <span class="text-xs font-mono uppercase tracking-widest text-sky-500 font-semibold">01 // About & Credentials</span>
+                <h2 class="mt-1 text-2xl sm:text-4xl font-bold text-slate-900 dark:text-white">ตัวตนของผม & ประสบการณ์</h2>
+                <p class="mt-3 text-slate-600 dark:text-slate-400 text-sm sm:text-base leading-relaxed">
+                    ผมเป็นนักศึกษาชั้นปีที่ 3 สาขาวิทยาการคอมพิวเตอร์ มหาวิทยาลัยเทคโนโลยีราชมงคลธัญบุรี ที่หลงใหลในการเปลี่ยนไอเดียให้กลายเป็นซอฟต์แวร์ที่ใช้งานได้จริง ตั้งแต่การพัฒนาเว็บแอปพลิเคชันแบบ Interactive 3D, ระบบ AI & Computer Vision ไปจนถึงการออกแบบประสบการณ์ผู้ใช้ (UI/UX) ควบคู่กับความฝันในการเป็น Travel Blogger ที่ออกเดินทางเก็บเกี่ยวแรงบันดาลใจใหม่ๆ อยู่เสมอ
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Left: Certifications & Activities -->
+                <div class="lg:col-span-7 space-y-4">
+                    <h3 class="text-lg font-bold flex items-center gap-2.5 text-slate-900 dark:text-white">
+                        <span class="w-8 h-8 rounded-xl bg-sky-500/15 text-sky-500 flex items-center justify-center">
+                            <i class="fa-solid fa-award"></i>
+                        </span>
+                        ใบรับรองและกิจกรรมโดดเด่น (Certifications & Activities)
+                    </h3>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Cert 1 -->
+                        <div class="p-5 rounded-2xl glass-card bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-sky-500/50 transition group">
+                            <div class="flex items-start justify-between">
+                                <div class="w-10 h-10 rounded-xl bg-sky-500/10 text-sky-500 flex items-center justify-center text-lg group-hover:scale-110 transition-transform">
+                                    <i class="fa-solid fa-robot"></i>
+                                </div>
+                                <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-sky-500/10 text-sky-500">Certification</span>
+                            </div>
+                            <h4 class="mt-4 font-bold text-slate-900 dark:text-white text-sm sm:text-base">Certiport Generative AI Foundations</h4>
+                            <p class="mt-1.5 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                                รับรองความรู้พื้นฐานด้าน Generative AI, Prompt Engineering และการประยุกต์ใช้โมเดล AI อย่างมีประสิทธิภาพและจริยธรรม
+                            </p>
+                        </div>
+
+                        <!-- Cert 2 -->
+                        <div class="p-5 rounded-2xl glass-card bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 transition group">
+                            <div class="flex items-start justify-between">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center text-lg group-hover:scale-110 transition-transform">
+                                    <i class="fa-solid fa-chart-line"></i>
+                                </div>
+                                <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-500">SET e-Learning</span>
+                            </div>
+                            <h4 class="mt-4 font-bold text-slate-900 dark:text-white text-sm sm:text-base">Digital Financial Literacy</h4>
+                            <p class="mt-1.5 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                                ผ่านการอบรมและรับรองทักษะการบริหารจัดการการเงินยุคดิจิทัลและการวางแผนทางการเงินจากตลาดหลักทรัพย์แห่งประเทศไทย (SET)
+                            </p>
+                        </div>
+
+                        <!-- Cert 3 -->
+                        <div class="p-5 rounded-2xl glass-card bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 transition group">
+                            <div class="flex items-start justify-between">
+                                <div class="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-500 flex items-center justify-center text-lg group-hover:scale-110 transition-transform">
+                                    <i class="fa-solid fa-server"></i>
+                                </div>
+                                <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-cyan-500/10 text-cyan-500">IT Labs</span>
+                            </div>
+                            <h4 class="mt-4 font-bold text-slate-900 dark:text-white text-sm sm:text-base">CompTIA IT Fundamentals Practice Labs</h4>
+                            <p class="mt-1.5 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                                ฝึกปฏิบัติการด้านโครงสร้างพื้นฐานระบบไอที ฮาร์ดแวร์ ซอฟต์แวร์ ระบบเครือข่าย และความปลอดภัยไซเบอร์เบื้องต้น
+                            </p>
+                        </div>
+
+                        <!-- Activity 4 -->
+                        <div class="p-5 rounded-2xl glass-card bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-amber-500/50 transition group">
+                            <div class="flex items-start justify-between">
+                                <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center text-lg group-hover:scale-110 transition-transform">
+                                    <i class="fa-solid fa-lightbulb"></i>
+                                </div>
+                                <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-500">Competition</span>
+                            </div>
+                            <h4 class="mt-4 font-bold text-slate-900 dark:text-white text-sm sm:text-base">X Campus Ads Idea Contest Season 9</h4>
+                            <p class="mt-1.5 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                                ผู้เข้าร่วมโครงการประกวดไอเดียโฆษณาสร้างสรรค์สำหรับแบรนด์ตรางู (Snake Brand) ฝึกทักษะการคิดเชิงกลยุทธ์และการสื่อสารแบรนด์
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Part-time Experience & Soft Skills -->
+                <div class="lg:col-span-5 space-y-4">
+                    <h3 class="text-lg font-bold flex items-center gap-2.5 text-slate-900 dark:text-white">
+                        <span class="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center">
+                            <i class="fa-solid fa-briefcase"></i>
+                        </span>
+                        ประสบการณ์ทำงานพาร์ทไทม์ (Work Experience)
+                    </h3>
+
+                    <div class="p-6 rounded-2xl glass-card bg-gradient-to-br from-white to-slate-50 dark:from-slate-900 dark:to-slate-900/60 border border-slate-200 dark:border-slate-800 space-y-4 h-[calc(100%-3rem)] flex flex-col justify-between">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between flex-wrap gap-2">
+                                <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+                                    Part-Time Experience
+                                </span>
+                                <span class="text-xs font-mono text-slate-400">Office Administration</span>
+                            </div>
+
+                            <div>
+                                <h4 class="text-lg font-bold text-slate-900 dark:text-white">ผู้ช่วยงานธุรการและจัดการเอกสาร</h4>
+                                <p class="text-xs text-sky-500 font-medium mt-0.5">Administrative & Document Management Assistant</p>
+                            </div>
+
+                            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-circle-check text-emerald-500 mt-1 text-xs"></i>
+                                    <span>จัดทำ คัดแยก และบริหารจัดการระบบเอกสารสำคัญให้เป็นระเบียบ รวดเร็ว และตรวจสอบย้อนหลังได้ง่าย</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-circle-check text-emerald-500 mt-1 text-xs"></i>
+                                    <span>ประสานงานระหว่างทีมและฝ่ายต่างๆ ด้วยความละเอียดรอบคอบ ตรงต่อเวลา และมีความรับผิดชอบสูง</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-circle-check text-emerald-500 mt-1 text-xs"></i>
+                                    <span>ประยุกต์ใช้เครื่องมือดิจิทัลและ Microsoft Office (Word & Excel) เพื่อเพิ่มความคล่องตัวในการสรุปข้อมูล</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap gap-2">
+                            <span class="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">#DetailOriented</span>
+                            <span class="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">#TeamCoordination</span>
+                            <span class="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">#DataOrganization</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE TECHNICAL SKILLS ==================== -->
+    <section id="skills" class="py-16 sm:py-20 bg-slate-100/60 dark:bg-slate-900/40 border-t border-slate-200/70 dark:border-slate-800/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            
+            <!-- Header & Filter Controls -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div>
+                    <span class="text-xs font-mono uppercase tracking-widest text-emerald-500 font-semibold">02 // Technical Stack</span>
+                    <h2 class="mt-1 text-2xl sm:text-4xl font-bold text-slate-900 dark:text-white">ความเชี่ยวชาญและทักษะทางเทคนิค</h2>
+                    <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">เลือกกรองตามหมวดหมู่เพื่อดูเทคโนโลยี เครื่องมือ และระดับความถนัดของผม</p>
+                </div>
+
+                <!-- Category Filter Buttons -->
+                <div id="skill-filters" class="no-print flex flex-wrap gap-2">
+                    <button data-filter="all" class="skill-filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sky-500 text-white shadow-md shadow-sky-500/20 transition">
+                        ทั้งหมด (All)
+                    </button>
+                    <button data-filter="prog-web" class="skill-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-sky-500 transition">
+                        Programming & Web
+                    </button>
+                    <button data-filter="ai-cloud" class="skill-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-sky-500 transition">
+                        AI, Data & Cloud
+                    </button>
+                    <button data-filter="tools-design" class="skill-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-sky-500 transition">
+                        Tools & Design
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dynamic Skills Grid -->
+            <div id="skills-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Populated via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FEATURED PROJECTS PORTFOLIO ==================== -->
+    <section id="projects" class="py-16 sm:py-20 border-t border-slate-200/70 dark:border-slate-800/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            
+            <!-- Header & Project Filter Controls -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div>
+                    <span class="text-xs font-mono uppercase tracking-widest text-sky-500 font-semibold">03 // Featured Works</span>
+                    <h2 class="mt-1 text-2xl sm:text-4xl font-bold text-slate-900 dark:text-white">ผลงานและโปรเจกต์ที่เคยทำ</h2>
+                    <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">คลิกที่การ์ดโปรเจกต์เพื่อดูรายละเอียดเชิงลึก สถาปัตยกรรม และเทคโนโลยีที่ใช้พัฒนา</p>
+                </div>
+
+                <!-- Project Filter Buttons -->
+                <div id="project-filters" class="no-print flex flex-wrap gap-2">
+                    <button data-category="all" class="proj-filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-sky-500 to-emerald-500 text-white shadow-md transition">
+                        All Projects (5)
+                    </button>
+                    <button data-category="ai-cv" class="proj-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-sky-500 transition">
+                        AI & Computer Vision
+                    </button>
+                    <button data-category="web-3d" class="proj-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-sky-500 transition">
+                        Web & 3D
+                    </button>
+                    <button data-category="mobile-ui" class="proj-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-sky-500 transition">
+                        Mobile & UI/UX
+                    </button>
+                </div>
+            </div>
+
+            <!-- Projects Grid -->
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Populated via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== EDUCATION TIMELINE & BEYOND CODE ==================== -->
+    <section class="py-16 sm:py-20 bg-slate-100/60 dark:bg-slate-900/40 border-t border-slate-200/70 dark:border-slate-800/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                
+                <!-- Education Timeline (Left 6 Cols) -->
+                <div id="education" class="lg:col-span-6 space-y-6">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-widest text-sky-500 font-semibold">04 // Academic Journey</span>
+                        <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">ประวัติการศึกษา</h2>
+                    </div>
+
+                    <div class="relative pl-8 border-l-2 border-sky-500/40 space-y-8">
+                        <!-- University -->
+                        <div class="relative">
+                            <span class="absolute -left-[41px] top-1 w-5 h-5 rounded-full bg-sky-500 ring-4 ring-sky-500/20"></span>
+                            <div class="p-5 rounded-2xl glass-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                                <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-emerald-500/15 text-emerald-500 mb-2">
+                                    ปัจจุบัน (ชั้นปีที่ 3)
+                                </span>
+                                <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+                                    ปริญญาตรี สาขาวิทยาการคอมพิวเตอร์
+                                </h3>
+                                <p class="text-sm font-medium text-sky-600 dark:text-sky-400 mt-0.5">
+                                    คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยเทคโนโลยีราชมงคลธัญบุรี (RMUTT)
+                                </p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">
+                                    มุ่งเน้นด้านการพัฒนาซอฟต์แวร์ ปัญญาประดิษฐ์ (AI) การประมวลผลภาพ (Computer Vision) โครงสร้างข้อมูล และวิศวกรรมซอฟต์แวร์สมัยใหม่
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- High School -->
+                        <div class="relative">
+                            <span class="absolute -left-[41px] top-1 w-5 h-5 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-slate-400/20"></span>
+                            <div class="p-5 rounded-2xl glass-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                                <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 mb-2">
+                                    มัธยมศึกษา (ม.1 - ม.6)
+                                </span>
+                                <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+                                    โรงเรียนทุ่งทรายวิทยา
+                                </h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                                    ระดับมัธยมศึกษาตอนต้น และมัธยมศึกษาตอนปลาย
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Primary School -->
+                        <div class="relative">
+                            <span class="absolute -left-[41px] top-1 w-5 h-5 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-slate-400/20"></span>
+                            <div class="p-5 rounded-2xl glass-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                                <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 mb-2">
+                                    ประถมศึกษา (ป.1 - ป.6)
+                                </span>
+                                <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+                                    โรงเรียนอนุบาลวัดโชติทายการามสงเคราะห์
+                                </h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                                    ระดับประถมศึกษา
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Beyond Code / Lifestyle (Right 6 Cols) -->
+                <div id="beyond" class="lg:col-span-6 space-y-6">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-widest text-emerald-500 font-semibold">05 // Beyond Code</span>
+                        <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">ไลฟ์สไตล์ & ความสนใจส่วนตัว</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-4">
+                        <!-- Interest 1: Travel Blogger -->
+                        <div class="p-5 rounded-2xl glass-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-sky-500/50 transition flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-500 to-cyan-400 text-white flex items-center justify-center text-xl shrink-0 shadow-md shadow-sky-500/20">
+                                <i class="fa-solid fa-plane-departure"></i>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <h3 class="font-bold text-slate-900 dark:text-white text-base">การเดินทาง & เป้าหมาย Travel Blogger</h3>
+                                </div>
+                                <p class="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                                    ชื่นชอบการออกเดินทางสำรวจสถานที่ใหม่ๆ บันทึกเรื่องราว ภาพถ่าย และประสบการณ์การท่องเที่ยว เพื่อต่อยอดสู่การเป็น Travel Blogger ที่ผสมผสานเทคโนโลยีเข้ากับการเล่าเรื่อง
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Interest 2: Football & Running -->
+                        <div class="p-5 rounded-2xl glass-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 transition flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-400 text-white flex items-center justify-center text-xl shrink-0 shadow-md shadow-emerald-500/20">
+                                <i class="fa-solid fa-person-running"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-slate-900 dark:text-white text-base">ฟุตบอล & การวิ่งระยะ 5 กิโลเมตร</h3>
+                                <p class="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                                    รักษาสมดุลระหว่างการเขียนโค้ดและสุขภาพด้วยการเล่นฟุตบอลร่วมกับเพื่อนๆ รวมถึงฝึกซ้อมวิ่งระยะ 5 กม. เพื่อสร้างวินัย ความอึด และความสดชื่นให้กับสมอง
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Interest 3: Languages (Japanese & English) -->
+                        <div class="p-5 rounded-2xl glass-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-amber-500/50 transition flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-500 text-white flex items-center justify-center text-xl shrink-0 shadow-md shadow-amber-500/20">
+                                <i class="fa-solid fa-language"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-slate-900 dark:text-white text-base">การเรียนรู้ภาษาญี่ปุ่น & พัฒนาภาษาอังกฤษ</h3>
+                                <p class="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                                    กำลังฝึกฝนภาษาญี่ปุ่น (ตัวอักษร Hiragana และบทสนทนาในชีวิตประจำวัน) ควบคู่กับการพัฒนาทักษะภาษาอังกฤษเพื่อการสื่อสารในสายงาน Tech และการเดินทางต่างประเทศ
+                                </p>
+                                <div class="mt-2.5 flex flex-wrap gap-2">
+                                    <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-amber-500/10 text-amber-600 dark:text-amber-400">ひらがな (Hiragana)</span>
+                                    <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-sky-500/10 text-sky-600 dark:text-sky-400">Tech English</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE QUICK MESSAGE / CONTACT SECTION ==================== -->
+    <section id="contact-section" class="no-print py-16 sm:py-24 border-t border-slate-200/70 dark:border-slate-800/70 relative overflow-hidden">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="rounded-3xl glass-card bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-6 sm:p-10 shadow-xl">
+                <div class="text-center max-w-xl mx-auto space-y-2 mb-8">
+                    <span class="text-xs font-mono uppercase tracking-widest text-sky-500 font-semibold">06 // Let's Connect</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">ส่งข้อความทักทายหรือชวนร่วมโปรเจกต์</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                        มีไอเดียโปรเจกต์ โอกาสฝึกงาน หรืออยากแลกเปลี่ยนเรื่องเทคโนโลยีและการเดินทาง? ส่งข้อความถึงผมได้ทันทีผ่านฟอร์มด้านล่างครับ
+                    </p>
+                </div>
+
+                <!-- Interactive Contact Form -->
+                <form id="contact-form" novalidate class="space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <!-- Sender Name -->
+                        <div>
+                            <label for="sender-name" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                                ชื่อของคุณ / องค์กร <span class="text-rose-500">*</span>
+                            </label>
+                            <input type="text" id="sender-name" placeholder="เช่น คุณสมชาย / Tech Team"
+                                class="w-full px-4 py-3 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500 transition">
+                            <p id="error-name" class="hidden mt-1 text-xs text-rose-500"><i class="fa-solid fa-circle-exclamation mr-1"></i>กรุณากรอกชื่อของคุณ</p>
+                        </div>
+
+                        <!-- Topic / Subject -->
+                        <div>
+                            <label for="message-topic" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                                หัวข้อการติดต่อ <span class="text-rose-500">*</span>
+                            </label>
+                            <select id="message-topic"
+                                class="w-full px-4 py-3 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500 transition">
+                                <option value="">-- เลือกหัวข้อที่ต้องการติดต่อ --</option>
+                                <option value="Internship">โอกาสฝึกงาน (Internship Opportunity)</option>
+                                <option value="Collaboration">ชวนทำโปรเจกต์ / Hackathon</option>
+                                <option value="Freelance">สอบถามงานพัฒนาเว็บ / AI / UI Design</option>
+                                <option value="Greeting">ทักทายทั่วไป / แลกเปลี่ยนความรู้</option>
+                            </select>
+                            <p id="error-topic" class="hidden mt-1 text-xs text-rose-500"><i class="fa-solid fa-circle-exclamation mr-1"></i>กรุณาเลือกหัวข้อการติดต่อ</p>
+                        </div>
+                    </div>
+
+                    <!-- Message Body -->
+                    <div>
+                        <div class="flex justify-between items-center mb-1.5">
+                            <label for="message-body" class="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                                รายละเอียดข้อความ <span class="text-rose-500">*</span>
+                            </label>
+                            <span id="char-count" class="text-[11px] font-mono text-slate-400">0 / 500</span>
+                        </div>
+                        <textarea id="message-body" rows="4" maxlength="500" placeholder="พิมพ์ข้อความของคุณที่นี่... (เช่น รายละเอียดโปรเจกต์ หรือช่องทางติดต่อกลับของคุณ)"
+                            class="w-full px-4 py-3 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500 transition"></textarea>
+                        <p id="error-body" class="hidden mt-1 text-xs text-rose-500"><i class="fa-solid fa-circle-exclamation mr-1"></i>กรุณากรอกข้อความอย่างน้อย 10 ตัวอักษร</p>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+                        <p class="text-xs text-slate-400 flex items-center gap-1.5">
+                            <i class="fa-solid fa-shield-halved text-emerald-500"></i>
+                            <span>Privacy-first portfolio: ไม่เปิดเผยข้อมูลส่วนตัวในที่สาธารณะ</span>
+                        </p>
+                        <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl font-semibold text-sm bg-gradient-to-r from-sky-500 to-emerald-500 text-white shadow-lg shadow-sky-500/25 hover:shadow-sky-500/40 hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>ส่งข้อความเลย</span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Success Feedback Banner (Hidden by default) -->
+                <div id="contact-success" class="hidden mt-6 p-5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2.5 font-bold text-base">
+                            <i class="fa-solid fa-circle-check text-emerald-500 text-xl"></i>
+                            <span>ส่งข้อความเรียบร้อยแล้ว! ขอบคุณที่ติดต่อครับ</span>
+                        </div>
+                        <button onclick="resetContactForm()" class="text-xs underline hover:text-emerald-400">ส่งข้อความใหม่</button>
+                    </div>
+                    <p id="success-summary" class="text-xs sm:text-sm opacity-90 pl-7"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="py-8 border-t border-slate-200 dark:border-slate-800/80 text-center text-xs text-slate-500 dark:text-slate-400">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="font-mono">
+                &copy; <span id="current-year">2026</span> <span class="text-slate-800 dark:text-slate-200 font-semibold">Pattaraphon Khamsombut (Pick)</span>. Built with Passion & Code.
+            </div>
+            <div class="flex items-center space-x-4 font-mono">
+                <span>Computer Science @ RMUTT</span>
+                <span class="text-sky-500">•</span>
+                <a href="#home" class="hover:text-sky-500 transition">Back to Top ↑</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== PROJECT DETAIL MODAL ==================== -->
+    <div id="project-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+        <div class="relative w-full max-w-2xl rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden animate-[fadeIn_0.2s_ease-out]">
+            <!-- Modal Header Banner -->
+            <div id="modal-banner" class="h-32 sm:h-36 bg-gradient-to-r from-sky-600 to-emerald-600 p-6 flex flex-col justify-between relative">
+                <div class="flex items-center justify-between">
+                    <span id="modal-badge" class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-black/30 text-white backdrop-blur-md">
+                        Category
+                    </span>
+                    <button onclick="closeProjectModal()" aria-label="ปิดหน้าต่าง" class="w-9 h-9 rounded-full bg-black/30 hover:bg-black/50 text-white flex items-center justify-center transition">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <div class="text-white/90 font-mono text-xs" id="modal-role">Role & Context</div>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6 sm:p-8 space-y-5 max-h-[75vh] overflow-y-auto">
+                <div>
+                    <h3 id="modal-title" class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white leading-snug">
+                        Project Title
+                    </h3>
+                    <p id="modal-subtitle" class="text-xs sm:text-sm text-sky-500 font-medium mt-1">
+                        Subtitle
+                    </p>
+                </div>
+
+                <div class="space-y-2">
+                    <h4 class="text-xs font-mono uppercase tracking-wider text-slate-400 font-semibold">ภาพรวมโปรเจกต์ (Overview)</h4>
+                    <p id="modal-description" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Description goes here.
+                    </p>
+                </div>
+
+                <div class="space-y-2">
+                    <h4 class="text-xs font-mono uppercase tracking-wider text-slate-400 font-semibold">ฟีเจอร์หลักและความสามารถ (Key Features)</h4>
+                    <ul id="modal-features" class="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                        <!-- Dynamic list -->
+                    </ul>
+                </div>
+
+                <div class="space-y-2">
+                    <h4 class="text-xs font-mono uppercase tracking-wider text-slate-400 font-semibold">เทคโนโลยีที่ใช้ (Tech Stack)</h4>
+                    <div id="modal-tags" class="flex flex-wrap gap-2">
+                        <!-- Dynamic tags -->
+                    </div>
+                </div>
+
+                <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex justify-end">
+                    <button onclick="closeProjectModal()" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 dark:bg-slate-800 text-white hover:bg-sky-500 transition">
+                        ปิดหน้าต่างรายละเอียด
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== INTERACTIVE JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // -------------------- 1. DATA DEFINITIONS --------------------
+        const skillsData = [
+            // Programming & Web
+            { name: 'Python', category: 'prog-web', level: 90, icon: 'fa-brands fa-python', color: 'text-sky-400', desc: 'พัฒนา AI, Computer Vision, Data Analysis และ Backend Scripting' },
+            { name: 'JavaScript (ES6+)', category: 'prog-web', level: 85, icon: 'fa-brands fa-js', color: 'text-amber-400', desc: 'สร้าง Interactive Web App, DOM Manipulation และตรรกะฝั่ง Frontend' },
+            { name: 'HTML5 / CSS3', category: 'prog-web', level: 92, icon: 'fa-brands fa-html5', color: 'text-orange-500', desc: 'โครงสร้างเว็บสมัยใหม่ตามมาตรฐาน Semantic Web และ Responsive' },
+            { name: 'Tailwind CSS', category: 'prog-web', level: 90, icon: 'fa-solid fa-wind', color: 'text-cyan-400', desc: 'ออกแบบ UI ที่รวดเร็ว สวยงาม รองรับทั้ง Dark/Light Mode' },
+            { name: 'Three.js', category: 'prog-web', level: 80, icon: 'fa-solid fa-cube', color: 'text-emerald-400', desc: 'เรนเดอร์โมเดล 3D แบบอินเทอร์แอคทีฟและระบบแสงบนเว็บเบราว์เซอร์' },
+            { name: 'Java', category: 'prog-web', level: 80, icon: 'fa-brands fa-java', color: 'text-rose-400', desc: 'การเขียนโปรแกรมเชิงวัตถุ (OOP) และโครงสร้างข้อมูล' },
+            { name: 'PHP', category: 'prog-web', level: 75, icon: 'fa-brands fa-php', color: 'text-indigo-400', desc: 'พัฒนาระบบหลังบ้านและเชื่อมต่อฐานข้อมูลสำหรับเว็บแอปพลิเคชัน' },
+            { name: 'Flutter / Dart', category: 'prog-web', level: 78, icon: 'fa-solid fa-mobile-screen-button', color: 'text-sky-500', desc: 'พัฒนาแอปพลิเคชัน Cross-Platform และหน้าจอระบบแสดงผล (KDS)' },
+            { name: 'SQL', category: 'prog-web', level: 82, icon: 'fa-solid fa-database', color: 'text-teal-400', desc: 'ออกแบบฐานข้อมูลเชิงสัมพันธ์ การเขียน Query และจัดการข้อมูล' },
+            { name: 'Prolog & Smalltalk', category: 'prog-web', level: 70, icon: 'fa-solid fa-terminal', color: 'text-purple-400', desc: 'แนวคิด Logic Programming และ Pure Object-Oriented Paradigm' },
+
+            // AI, Data & Cloud
+            { name: 'Computer Vision & OCR', category: 'ai-cloud', level: 88, icon: 'fa-solid fa-eye', color: 'text-emerald-400', desc: 'ตรวจจับใบหน้า ประมวลผลภาพ และสกัดข้อความจากบิลเอกสารอัตโนมัติ' },
+            { name: 'AWS ML & Amazon Lex', category: 'ai-cloud', level: 82, icon: 'fa-brands fa-aws', color: 'text-amber-500', desc: 'สร้าง Chatbot อัจฉริยะบนคลาวด์และโมเดล Machine Learning คาดการณ์ข้อมูล' },
+
+            // Tools & Design
+            { name: 'Figma', category: 'tools-design', level: 88, icon: 'fa-brands fa-figma', color: 'text-pink-500', desc: 'ออกแบบ Wireframe, UI/UX Prototype ตามหลัก HCI และ Usability' },
+            { name: 'VS Code', category: 'tools-design', level: 95, icon: 'fa-solid fa-code', color: 'text-sky-500', desc: 'สภาพแวดล้อมหลักในการเขียนโค้ด จัดการ Extensions และ Debugging' },
+            { name: 'MS Word & Excel', category: 'tools-design', level: 92, icon: 'fa-solid fa-file-excel', color: 'text-emerald-500', desc: 'จัดทำเอกสารวิชาการ รายงาน วิเคราะห์ตารางข้อมูลและสูตรคำนวณ' }
+        ];
+
+        const projectsData = [
+            {
+                id: 1,
+                title: 'ระบบวิเคราะห์คาร์บอนฟุตพริ้นท์ & คัดแยกการบริจาคเสื้อผ้าด้วย AI',
+                subtitle: 'Senior Project • AI, OCR, VLMs & Sustainability Tech',
+                category: 'ai-cv',
+                categoryLabel: 'AI & Computer Vision',
+                icon: 'fa-solid fa-leaf',
+                gradient: 'from-emerald-600 to-teal-700',
+                role: 'Lead AI & Full-Stack Developer (Senior Project)',
+                shortDesc: 'แพลตฟอร์มอัจฉริยะช่วยคำนวณคาร์บอนฟุตพริ้นท์ส่วนบุคคลจากการสแกนบิลค่าน้ำ/ไฟ/น้ำมัน พร้อมระบบคัดแยกสภาพเสื้อผ้าบริจาคด้วย Vision Language Models',
+                fullDesc: 'โปรเจกต์จบการศึกษา (Senior Project) ที่ผสานเทคโนโลยี AI หลายแขนงเข้าด้วยกันเพื่อส่งเสริมความยั่งยืนด้านสิ่งแวดล้อม ผู้ใช้สามารถถ่ายภาพใบแจ้งหนี้ค่าน้ำ ค่าไฟฟ้า หรือใบเสร็จเติมน้ำมันเพื่อให้ระบบอ่านค่าอัตโนมัติและคำนวณปริมาณการปล่อยก๊าซเรือนกระจก รวมถึงระบบตรวจสอบคุณภาพและคัดแยกเสื้อผ้าสำหรับบริจาคพร้อมออก Digital Passport',
+                features: [
+                    'OCR & Image Processing: สกัดตัวเลขหน่วยการใช้พลังงานจากบิลค่าน้ำ ค่าไฟ และค่าน้ำมันอัตโนมัติ',
+                    'Vision Language Models (VLMs): วิเคราะห์ภาพถ่ายเสื้อผ้าเพื่อประเมินสภาพ คัดแยกประเภท และความเหมาะสมในการส่งต่อบริจาค',
+                    'Digital Passport: บันทึกประวัติการลดคาร์บอนและเส้นทางการส่งต่อเสื้อผ้าอย่างโปร่งใส',
+                    'Machine Learning Forecasting: วิเคราะห์และคาดการณ์แนวโน้มการปล่อยคาร์บอนฟุตพริ้นท์ส่วนบุคคลในอนาคต'
+                ],
+                tags: ['Python', 'OCR', 'Image Processing', 'Vision Language Models', 'Machine Learning', 'Web App']
+            },
+            {
+                id: 2,
+                title: 'NEXUS RIG 3D — 3D PC Building Simulator',
+                subtitle: 'Interactive 3D Web Application • Three.js & Tailwind CSS',
+                category: 'web-3d',
+                categoryLabel: 'Web & 3D',
+                icon: 'fa-solid fa-desktop',
+                gradient: 'from-sky-600 to-indigo-700',
+                role: 'Frontend & 3D Graphics Developer',
+                shortDesc: 'เว็บแอปพลิเคชันจำลองการประกอบคอมพิวเตอร์แบบ 3 มิติ หมุนมุมมองได้ 360 องศา เปิด-ปิดฝาข้างเคส และปรับแต่งสีไฟ RGB ได้แบบเรียลไทม์',
+                fullDesc: 'NEXUS RIG 3D คือเว็บจำลองการประกอบคอมพิวเตอร์พีซีในรูปแบบ 3D Interactive บนเบราว์เซอร์ ช่วยให้ผู้ใช้งานเห็นภาพการจัดวางฮาร์ดแวร์ภายในเคสได้อย่างสมจริงโดยไม่ต้องติดตั้งโปรแกรมเสริม',
+                features: [
+                    '360° Orbit Camera Control: หมุน ซูม และสำรวจตัวเครื่องคอมพิวเตอร์ได้รอบทิศทางอย่างลื่นไหล',
+                    'Interactive Case Panel: สามารถคลิกเปิด-ปิดฝาข้างกระจก (Tempered Glass) เพื่อดูฮาร์ดแวร์ภายใน',
+                    'Dynamic RGB Lighting System: ปรับเปลี่ยนโหมดสีไฟ RGB ของพัดลมและชุดระบายความร้อนได้ทันที',
+                    'Responsive UI: พัฒนาด้วย HTML5, Tailwind CSS และ Three.js รองรับการใช้งานทั้งบน Desktop และ Mobile'
+                ],
+                tags: ['Three.js', 'JavaScript', 'HTML5', 'Tailwind CSS', '3D Rendering']
+            },
+            {
+                id: 3,
+                title: 'Drunk Driver Face Detection System',
+                subtitle: 'Computer Vision & Deep Learning Classification',
+                category: 'ai-cv',
+                categoryLabel: 'AI & Computer Vision',
+                icon: 'fa-solid fa-car-burst',
+                gradient: 'from-rose-600 to-amber-600',
+                role: 'Computer Vision Developer',
+                shortDesc: 'ระบบตรวจจับและจำแนกใบหน้าผู้ขับขี่ที่มีอาการมึนเมาด้วยเทคนิค Computer Vision พร้อมการวิเคราะห์ประสิทธิภาพโมเดลอย่างละเอียด',
+                fullDesc: 'ระบบต้นแบบเพื่อความปลอดภัยทางถนน ใช้เทคนิคการประมวลผลภาพและโมเดลการเรียนรู้ของเครื่องในการตรวจจับลักษณะทางกายภาพบนใบหน้าของผู้ขับขี่ที่บ่งชี้ถึงอาการมึนเมา พร้อมเปรียบเทียบและประเมินผลความแม่นยำของโมเดล',
+                features: [
+                    'Facial Feature Extraction: ตรวจจับตำแหน่งใบหน้าและจุดสำคัญบนใบหน้าเพื่อวิเคราะห์ความผิดปกติ',
+                    'Model Evaluation Pipeline: วัดผลประสิทธิภาพด้วยค่า Accuracy, Precision, Recall และ Confusion Matrix',
+                    'Real-time Detection Ready: ออกแบบโครงสร้างการประมวลผลให้สามารถต่อยอดกับกล้องหน้ารถได้'
+                ],
+                tags: ['Python', 'Computer Vision', 'OpenCV', 'Machine Learning', 'Model Evaluation']
+            },
+            {
+                id: 4,
+                title: 'Amazon Lex Appointment Chatbot & AWS ML Foundations',
+                subtitle: 'Cloud Conversational AI & Predictive Analytics',
+                category: 'ai-cv',
+                categoryLabel: 'AI & Computer Vision',
+                icon: 'fa-brands fa-aws',
+                gradient: 'from-amber-500 to-orange-700',
+                role: 'Cloud & ML Practitioner',
+                shortDesc: 'แชตบอตช่วยจัดการนัดหมายอัตโนมัติบน AWS และโมเดล Regression วิเคราะห์คาดการณ์ผลการเรียนของนักศึกษา',
+                fullDesc: 'ชุดผลงานด้าน Cloud AI และ Machine Learning บนแพลตฟอร์ม Amazon Web Services (AWS) ประกอบด้วยระบบสนทนาอัตโนมัติสำหรับการจองคิวนัดหมาย และการสร้างโมเดลเชิงสถิติเพื่อวิเคราะห์ปัจจัยที่ส่งผลต่อผลการเรียน',
+                features: [
+                    'Amazon Lex Conversational Flow: ออกแบบ Intent, Slot และระบบโต้ตอบเพื่อช่วยนัดหมายเวลาอัตโนมัติ',
+                    'Regression Analysis Model: สร้างและฝึกสอนโมเดล Regression บน AWS เพื่อทำนายแนวโน้มผลการเรียนจากชุดข้อมูล',
+                    'Data Preprocessing & Feature Engineering: จัดการข้อมูลดิบและเลือกตัวแปรสำคัญเพื่อเพิ่มความแม่นยำ'
+                ],
+                tags: ['AWS Machine Learning', 'Amazon Lex', 'Regression', 'Cloud AI', 'Data Analytics']
+            },
+            {
+                id: 5,
+                title: 'กยศ. Connect UI/UX Redesign & Kitchen Display System (KDS)',
+                subtitle: 'Human-Computer Interaction (HCI) & Flutter App Development',
+                category: 'mobile-ui',
+                categoryLabel: 'Mobile & UI/UX',
+                icon: 'fa-solid fa-mobile-screen',
+                gradient: 'from-cyan-600 to-blue-700',
+                role: 'UI/UX Designer & Flutter Developer',
+                shortDesc: 'การออกแบบแอป กยศ. Connect ใหม่ตามหลัก HCI ด้วย Figma และการพัฒนาหน้าจอแสดงผลรายการอาหารในครัว (KDS) ด้วย Flutter/Dart',
+                fullDesc: 'ผลงานด้านการออกแบบประสบการณ์ผู้ใช้และการพัฒนาแอปพลิเคชัน แบ่งออกเป็น 2 ส่วนหลัก คือ การวิเคราะห์และออกแบบหน้าตาแอปพลิเคชัน "กยศ. Connect" ให้ใช้งานง่ายขึ้นตามหลัก Human-Computer Interaction และการพัฒนาแอปพลิเคชัน Kitchen Display System สำหรับร้านอาหาร',
+                features: [
+                    'HCI-Driven Redesign (Figma): ปรับปรุงโครงสร้างเมนู ลำดับความสำคัญของข้อมูล และความง่ายในการเข้าถึงฟีเจอร์ของ กยศ. Connect',
+                    'Interactive Prototype: สร้างต้นแบบที่กดโต้ตอบได้จริงเพื่อทดสอบ Usability กับผู้ใช้งาน',
+                    'Kitchen Display System (Flutter/Dart): พัฒนาหน้าจอจัดการออเดอร์สำหรับห้องครัว แสดงสถานะรายการอาหารแบบเรียลไทม์'
+                ],
+                tags: ['Figma', 'UI/UX Design', 'HCI', 'Flutter', 'Dart', 'Mobile App']
+            }
+        ];
+
+        // -------------------- 2. TYPING EFFECT --------------------
+        const typingRoles = [
+            'Full-Stack & 3D Web Developer',
+            'AI, OCR & Computer Vision Enthusiast',
+            'Cloud ML & UI/UX Designer',
+            'Aspiring Travel Blogger ✈️'
+        ];
+        let roleIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typingElement = document.getElementById('typing-text');
+
+        function typeEffect() {
+            const currentRole = typingRoles[roleIndex];
+            
+            if (isDeleting) {
+                typingElement.textContent = currentRole.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingElement.textContent = currentRole.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let speed = isDeleting ? 40 : 75;
+
+            if (!isDeleting && charIndex === currentRole.length) {
+                speed = 2000; // Pause at full text
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                roleIndex = (roleIndex + 1) % typingRoles.length;
+                speed = 400;
+            }
+
+            setTimeout(typeEffect, speed);
+        }
+
+        // -------------------- 3. RENDER SKILLS & FILTERING --------------------
+        const skillsGrid = document.getElementById('skills-grid');
+        const skillFilterBtns = document.querySelectorAll('.skill-filter-btn');
+
+        function renderSkills(filter = 'all') {
+            const filtered = filter === 'all' 
+                ? skillsData 
+                : skillsData.filter(s => s.category === filter);
+
+            skillsGrid.innerHTML = filtered.map(skill => `
+                <div class="p-5 rounded-2xl glass-card bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 hover:border-sky-500/50 hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between shadow-sm">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-xl ${skill.color}">
+                                    <i class="${skill.icon}"></i>
+                                </div>
+                                <h3 class="font-bold text-slate-900 dark:text-white text-sm sm:text-base">${skill.name}</h3>
+                            </div>
+                            <span class="text-xs font-mono font-semibold text-sky-500">${skill.level}%</span>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-4">
+                            ${skill.desc}
+                        </p>
+                    </div>
+                    <!-- Proficiency Bar -->
+                    <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-sky-500 to-emerald-400 rounded-full transition-all duration-500" style="width: ${skill.level}%"></div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        skillFilterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Reset active styles
+                skillFilterBtns.forEach(b => {
+                    b.classList.remove('bg-sky-500', 'text-white', 'shadow-md', 'shadow-sky-500/20');
+                    b.classList.add('bg-white', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-700');
+                });
+                // Apply active styles
+                btn.classList.remove('bg-white', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-700');
+                btn.classList.add('bg-sky-500', 'text-white', 'shadow-md', 'shadow-sky-500/20');
+                
+                renderSkills(btn.dataset.filter);
+            });
+        });
+
+        // -------------------- 4. RENDER PROJECTS & MODAL --------------------
+        const projectsGrid = document.getElementById('projects-grid');
+        const projFilterBtns = document.querySelectorAll('.proj-filter-btn');
+
+        function renderProjects(category = 'all') {
+            const filtered = category === 'all'
+                ? projectsData
+                : projectsData.filter(p => p.category === category);
+
+            projectsGrid.innerHTML = filtered.map(proj => `
+                <article onclick="openProjectModal(${proj.id})" class="cursor-pointer group rounded-3xl glass-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden hover:border-sky-500/60 hover:-translate-y-1.5 transition-all duration-300 shadow-sm hover:shadow-xl hover:shadow-sky-500/10 flex flex-col justify-between">
+                    <div>
+                        <!-- Card Top Gradient Header -->
+                        <div class="h-28 bg-gradient-to-r ${proj.gradient} p-5 flex items-start justify-between relative overflow-hidden">
+                            <span class="px-3 py-1 rounded-full text-[11px] font-mono font-semibold bg-black/25 text-white backdrop-blur-sm">
+                                ${proj.categoryLabel}
+                            </span>
+                            <div class="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur-md text-white flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
+                                <i class="${proj.icon}"></i>
+                            </div>
+                        </div>
+
+                        <!-- Card Content -->
+                        <div class="p-6 space-y-3">
+                            <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white group-hover:text-sky-500 transition-colors leading-snug">
+                                ${proj.title}
+                            </h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed line-clamp-3">
+                                ${proj.shortDesc}
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Card Footer Tags & CTA -->
+                    <div class="px-6 pb-6 pt-2 space-y-4">
+                        <div class="flex flex-wrap gap-1.5">
+                            ${proj.tags.slice(0, 4).map(tag => `
+                                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                                    ${tag}
+                                </span>
+                            `).join('')}
+                            ${proj.tags.length > 4 ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-mono bg-sky-500/10 text-sky-500">+${proj.tags.length - 4}</span>` : ''}
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs font-semibold text-sky-600 dark:text-sky-400">
+                            <span>คลิกดูรายละเอียดเชิงลึก</span>
+                            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        projFilterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                projFilterBtns.forEach(b => {
+                    b.classList.remove('bg-gradient-to-r', 'from-sky-500', 'to-emerald-500', 'text-white', 'shadow-md');
+                    b.classList.add('bg-white', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-700');
+                });
+                btn.classList.remove('bg-white', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-700');
+                btn.classList.add('bg-gradient-to-r', 'from-sky-500', 'to-emerald-500', 'text-white', 'shadow-md');
+
+                renderProjects(btn.dataset.category);
+            });
+        });
+
+        // Modal Functions
+        const projectModal = document.getElementById('project-modal');
+        function openProjectModal(projectId) {
+            const proj = projectsData.find(p => p.id === projectId);
+            if (!proj) return;
+
+            document.getElementById('modal-banner').className = `h-32 sm:h-36 bg-gradient-to-r ${proj.gradient} p-6 flex flex-col justify-between relative`;
+            document.getElementById('modal-badge').textContent = proj.categoryLabel;
+            document.getElementById('modal-role').textContent = proj.role;
+            document.getElementById('modal-title').textContent = proj.title;
+            document.getElementById('modal-subtitle').textContent = proj.subtitle;
+            document.getElementById('modal-description').textContent = proj.fullDesc;
+
+            document.getElementById('modal-features').innerHTML = proj.features.map(f => `
+                <li class="flex items-start gap-2.5">
+                    <i class="fa-solid fa-circle-check text-emerald-500 mt-1 text-xs shrink-0"></i>
+                    <span>${f}</span>
+                </li>
+            `).join('');
+
+            document.getElementById('modal-tags').innerHTML = proj.tags.map(tag => `
+                <span class="px-3 py-1 rounded-xl text-xs font-mono bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">
+                    ${tag}
+                </span>
+            `).join('');
+
+            projectModal.classList.remove('hidden');
+            projectModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProjectModal() {
+            projectModal.classList.add('hidden');
+            projectModal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // Close modal on outside click or Escape key
+        projectModal.addEventListener('click', (e) => {
+            if (e.target === projectModal) closeProjectModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !projectModal.classList.contains('hidden')) {
+                closeProjectModal();
+            }
+        });
+
+        // -------------------- 5. THEME TOGGLE & MOBILE MENU --------------------
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const htmlEl = document.documentElement;
+
+        function updateThemeIcon() {
+            if (htmlEl.classList.contains('dark')) {
+                themeIcon.className = 'fa-solid fa-sun text-base text-amber-400';
+            } else {
+                themeIcon.className = 'fa-solid fa-moon text-base text-slate-700';
+            }
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            htmlEl.classList.toggle('dark');
+            localStorage.setItem('pk-theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+            updateThemeIcon();
+        });
+
+        // Respect saved preference if exists (Default is Dark Mode as requested)
+        if (localStorage.getItem('pk-theme') === 'light') {
+            htmlEl.classList.remove('dark');
+        }
+        updateThemeIcon();
+
+        // Mobile Navigation Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Print / Save PDF Handler
+        function handlePrintResume() {
+            // Ensure all skills & projects are visible when printing
+            renderSkills('all');
+            renderProjects('all');
+            setTimeout(() => {
+                window.print();
+            }, 150);
+        }
+
+        // -------------------- 6. CONTACT FORM VALIDATION --------------------
+        const contactForm = document.getElementById('contact-form');
+        const senderName = document.getElementById('sender-name');
+        const messageTopic = document.getElementById('message-topic');
+        const messageBody = document.getElementById('message-body');
+        const charCount = document.getElementById('char-count');
+
+        messageBody.addEventListener('input', () => {
+            charCount.textContent = `${messageBody.value.length} / 500`;
+        });
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            let isValid = true;
+
+            // Validate Name
+            if (!senderName.value.trim()) {
+                document.getElementById('error-name').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('error-name').classList.add('hidden');
+            }
+
+            // Validate Topic
+            if (!messageTopic.value) {
+                document.getElementById('error-topic').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('error-topic').classList.add('hidden');
+            }
+
+            // Validate Body
+            if (messageBody.value.trim().length < 10) {
+                document.getElementById('error-body').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('error-body').classList.add('hidden');
+            }
+
+            if (isValid) {
+                const topicLabel = messageTopic.options[messageTopic.selectedIndex].text;
+                document.getElementById('success-summary').textContent = 
+                    `ผู้ส่ง: "${senderName.value.trim()}" | หัวข้อ: ${topicLabel} — ระบบได้บันทึกข้อความของคุณเรียบร้อยแล้ว`;
+                
+                contactForm.classList.add('hidden');
+                document.getElementById('contact-success').classList.remove('hidden');
+            }
+        });
+
+        function resetContactForm() {
+            contactForm.reset();
+            charCount.textContent = '0 / 500';
+            document.getElementById('contact-success').classList.add('hidden');
+            contactForm.classList.remove('hidden');
+        }
+
+        // -------------------- 7. THREE.JS SUBTLE 3D HERO PARTICLES --------------------
+        function initHero3D() {
+            const canvas = document.getElementById('hero-canvas');
+            if (!canvas || typeof THREE === 'undefined') return;
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(60, canvas.clientWidth / canvas.clientHeight, 0.1, 1000);
+            camera.position.z = 28;
+
+            const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+            renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+            // Wireframe Icosahedron & Floating Nodes
+            const group = new THREE.Group();
+            const geo = new THREE.IcosahedronGeometry(11, 1);
+            const mat = new THREE.MeshBasicMaterial({ 
+                color: 0x0ea5e9, 
+                wireframe: true, 
+                transparent: true, 
+                opacity: 0.22 
+            });
+            const mesh = new THREE.Mesh(geo, mat);
+            mesh.position.set(10, 0, -5);
+            group.add(mesh);
+
+            // Particle field
+            const particlesGeo = new THREE.BufferGeometry();
+            const count = 90;
+            const positions = new Float32Array(count * 3);
+            for (let i = 0; i < count * 3; i++) {
+                positions[i] = (Math.random() - 0.5) * 55;
+            }
+            particlesGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            const particlesMat = new THREE.PointsMaterial({
+                color: 0x10b981,
+                size: 0.25,
+                transparent: true,
+                opacity: 0.65
+            });
+            const particles = new THREE.Points(particlesGeo, particlesMat);
+            group.add(particles);
+
+            scene.add(group);
+
+            let mouseX = 0, mouseY = 0;
+            window.addEventListener('mousemove', (e) => {
+                mouseX = (e.clientX / window.innerWidth - 0.5) * 0.5;
+                mouseY = (e.clientY / window.innerHeight - 0.5) * 0.5;
+            });
+
+            window.addEventListener('resize', () => {
+                if (!canvas.parentElement) return;
+                const w = canvas.parentElement.clientWidth;
+                const h = canvas.parentElement.clientHeight;
+                camera.aspect = w / h;
+                camera.updateProjectionMatrix();
+                renderer.setSize(w, h);
+            });
+
+            function animate() {
+                requestAnimationFrame(animate);
+                mesh.rotation.x += 0.002;
+                mesh.rotation.y += 0.003;
+                particles.rotation.y -= 0.001;
+
+                group.rotation.y += (mouseX - group.rotation.y) * 0.05;
+                group.rotation.x += (mouseY - group.rotation.x) * 0.05;
+
+                renderer.render(scene, camera);
+            }
+            animate();
+        }
+
+        // -------------------- 8. PROFILE AVATAR UPLOAD & PERSISTENCE --------------------
+        const avatarInput = document.getElementById('avatar-upload-input');
+        const uploadedAvatarImg = document.getElementById('uploaded-avatar-img');
+        const defaultProfileImg = document.getElementById('default-profile-img');
+        const fallbackAvatarSvg = document.getElementById('fallback-avatar-svg');
+        const resetAvatarBtn = document.getElementById('reset-avatar-btn');
+        const avatarFeedback = document.getElementById('avatar-feedback');
+        const avatarFeedbackText = document.getElementById('avatar-feedback-text');
+
+        function applyCustomAvatar(dataUrl) {
+            if (!dataUrl) return;
+            uploadedAvatarImg.src = dataUrl;
+            uploadedAvatarImg.classList.remove('hidden');
+            defaultProfileImg.classList.add('hidden');
+            fallbackAvatarSvg.classList.add('hidden');
+            resetAvatarBtn.classList.remove('hidden');
+        }
+
+        function resetProfileAvatar() {
+            localStorage.removeItem('pk-profile-avatar');
+            uploadedAvatarImg.src = '';
+            uploadedAvatarImg.classList.add('hidden');
+            defaultProfileImg.classList.remove('hidden');
+            fallbackAvatarSvg.classList.add('hidden');
+            resetAvatarBtn.classList.add('hidden');
+            avatarInput.value = '';
+            
+            avatarFeedbackText.textContent = 'กลับไปใช้รูปโปรไฟล์หลักเรียบร้อยแล้ว';
+            avatarFeedback.classList.remove('hidden');
+        }
+// ... existing code ... -->
